@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Anuradha Dulal — BCA student and aspiring software engineer based in Kathmandu, Nepal." />
-  <title>Anuradha Dulal </title>
+  <title>Anuradha Dulal — Software Engineer</title>
 
   <!-- Preconnect to speed up Google Fonts loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,19 +17,22 @@
   />
 
   <!-- Icons -->
-   <link 
-   rel="icon" type="image/png" href="images/favicon.png" 
-   />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
   />
 
-
   <!-- Styles -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <script>
+    /* Runs immediately: adds .light to <body> before the page paints. */
+    try {
+      var t = localStorage.getItem('portfolio-theme');
+      if (t === 'light' || (!t && !matchMedia('(prefers-color-scheme: dark)').matches)) document.body.classList.add('light');
+    } catch (e) {}
+  </script>
 
   <!-- Custom cursor (hidden on touch devices via CSS) -->
   <div id="cursor-dot"  aria-hidden="true"></div>
@@ -47,31 +50,20 @@
   <nav id="nav" aria-label="Primary navigation">
     <div class="container nav-wrap">
 
-      <a href="#hero" class="nav-logo">Anu<span>D</span></a>
+      <a href="#hero" class="nav-logo">A<span>D</span></a>
 
       <ul class="nav-links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#career">Career</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#hero" data-spy="hero">Home</a></li>
+        <li><a href="#about" data-spy="about">About</a></li>
+        <li><a href="#skills" data-spy="skills">Skills</a></li>
+        <li><a href="#education" data-spy="education">Education</a></li>
+        <li><a href="#projects" data-spy="projects">Projects</a></li>
+        <li><a href="#experience" data-spy="experience">Experience</a></li>
+        <li><a href="#contact" data-spy="contact">Contact</a></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">Hire Me</a>
-
-      <!--
-        Theme toggle button.
-        id="theme-toggle" matches initThemeToggle() in main.js.
-        aria-label is updated dynamically by JS.
-      -->
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        aria-label="Switch to light mode"
-        title="Toggle light / dark theme"
-      >
-        🌙
-      </button>
+      <!-- Icon shows what you will switch TO (JS updates it) -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Switch theme" title="Switch theme">🌙</button>
 
       <button class="ham" id="ham" aria-label="Toggle navigation menu" aria-expanded="false">
         <span class="ham-line"></span>
@@ -84,11 +76,13 @@
 
   <!-- Full-screen mobile drawer -->
   <nav class="drawer" id="drawer" aria-label="Mobile navigation">
-    <a href="#about"    class="drawer-link">About</a>
-    <a href="#skills"   class="drawer-link">Skills</a>
+    <a href="#hero" class="drawer-link">Home</a>
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#skills" class="drawer-link">Skills</a>
+    <a href="#education" class="drawer-link">Education</a>
     <a href="#projects" class="drawer-link">Projects</a>
-    <a href="#career"   class="drawer-link">Career</a>
-    <a href="#contact"  class="drawer-link">Contact</a>
+    <a href="#experience" class="drawer-link">Experience</a>
+    <a href="#contact" class="drawer-link">Contact</a>
   </nav>
 
 
@@ -96,78 +90,50 @@
        HERO
   ═══════════════════════════════════════════ -->
   <section id="hero">
-
-    <p class="hero-watermark" aria-hidden="true">AD</p>
+    <!-- Animated network of dots (drawn by initParticles in main.js) -->
+    <canvas id="particles" aria-hidden="true"></canvas>
 
     <div class="container">
       <div class="hero-grid">
 
-        <!-- Left: headline + CTA -->
         <div class="hero-text">
-          <div class="hero-badge">
-            <span class="dot" aria-hidden="true"></span>
-            Open to Opportunities · Nepal
-          </div>
+          <div class="hero-badge"><span class="dot" aria-hidden="true"></span> Open to opportunities · Nepal</div>
 
           <h1 class="hero-name">
-            Anuradha
-            <span class="line2">Dulal.</span>
+            <span class="hello">Hi there,</span>
+            I'm Anuradha <span class="accent">Dulal</span>
           </h1>
 
-          <p class="hero-desc">
-    Hi! I'm Anuradha Dulal, a BCA final-year student with a strong interest in frontend development and modern web technologies. 
-Currently building projects to strengthen my skills in React, UI design, and real-world application development.
-          </p>
+          <!-- Typing effect: roles are listed in initTyping() in main.js -->
+          <p class="hero-typed">I'm into <span id="typed" class="typed-text">Web Development</span><span class="caret" aria-hidden="true"></span></p>
+
+          <p class="hero-desc">BCA student building clean, purposeful software, with a love for UI/UX and code that feels as good as it looks.</p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              <i class="fa-solid fa-eye" aria-hidden="true"></i> View Work
-            </a>
-            <a href="#contact" class="btn btn-ghost">
-              <i class="fa-regular fa-envelope" aria-hidden="true"></i> Let's Talk
-            </a>
+            <a href="#about" class="btn btn-primary"><i class="fa-solid fa-circle-arrow-down" aria-hidden="true"></i> About me</a>
+            <a href="#projects" class="btn btn-ghost">View projects</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/aiera123" class="social-circle" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/anuradha-dulal-2a2a2a28a/" class="social-circle" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:anuradhadulal0@email.com" class="social-circle" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
           </div>
         </div>
 
-        <!-- Right: identity card (hidden on tablet/mobile) -->
-        <div class="hero-card-wrap" aria-hidden="true">
-          <div class="hero-card glass-hi">
-
-            <div class="avatar-wrap">
-              <div class="avatar-inner">
-                <img src="images/profile.png.avif" alt="Anuradha Dulal" class="avatar-img" />
-              </div>
-            </div>
-
-            <p class="hero-card-name">Anuradha Dulal</p>
-            <p class="hero-card-role">Aspiring Software Engineer</p>
-
-            <div class="chip-grid">
-              <div class="chip"><i class="fa-brands fa-html5"></i> HTML / CSS</div>
-              <div class="chip"><i class="fa-brands fa-js"></i> JavaScript</div>
-              <div class="chip"><i class="fa-brands fa-react"></i> React</div>
-              <div class="chip"><i class="fa-brands fa-php"></i> PHP</div>
-              <div class="chip"><i class="fa-solid fa-database"></i> MySQL</div>
-              <div class="chip"><i class="fa-brands fa-git-alt"></i> Git</div>
-            </div>
-
-            <div class="avail">
-              <span class="avail-dot" aria-hidden="true"></span>
-              Available for internship
-            </div>
-
+        <div class="hero-visual">
+          <div class="avatar-circle">
+            <span class="avatar-initials" aria-hidden="true">AD</span>
+            <img src="images/profile.png.avif" alt="Anuradha Dulal" class="avatar-img" />
           </div>
+          <span class="tech-badge tb1" aria-hidden="true"><i class="fa-brands fa-html5"></i></span>
+          <span class="tech-badge tb2" aria-hidden="true"><i class="fa-brands fa-react"></i></span>
+          <span class="tech-badge tb3" aria-hidden="true"><i class="fa-brands fa-php"></i></span>
+          <span class="tech-badge tb4" aria-hidden="true"><i class="fa-brands fa-git-alt"></i></span>
         </div>
 
       </div>
     </div>
-
-    <!-- Animated scroll cue -->
-    <div class="scroll-cue" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-track"></div>
-    </div>
-
   </section>
 
 
@@ -185,7 +151,7 @@ Currently building projects to strengthen my skills in React, UI design, and rea
         <div class="about-left sr sr-left">
           <p class="big-quote" aria-hidden="true">"</p>
           <div class="about-img-card glass">
-          <p class="about-monogram">AD</p>
+            <p class="about-monogram">AD</p>
             <h2 class="about-name">Anuradha Dulal</h2>
             <p class="about-sub">BCA · 7th Semester · Kathmandu</p>
             <div class="stat-row">
@@ -214,18 +180,21 @@ Currently building projects to strengthen my skills in React, UI design, and rea
           </h2>
           <hr class="rule" />
 
-         <p>
-        Hi! I'm <strong>Anuradha</strong> — a final-year BCA student stepping into the world of software development. I enjoy working at the intersection of
-        <strong>design and code</strong>, especially when I can build something simple,clean, and meaningful.
-      </p>
-
-      <p>
-      Through my academic and personal projects, I’ve been exploring both frontend and backend development. I’m particularly interested in
-      <strong>UI/UX design &Frontend development</strong> and creating interfaces that feel intuitive and visually appealing.
-    </p>
-    <p>
-  Outside of coding, I enjoy <strong>writing blogs</strong> on topics like life and personal experiences, and I like expressing creativity beyond just the screen.
-</p>
+          <p>
+            Hi! I'm <strong>Anuradha</strong> — a final-year BCA student stepping into the
+            professional world of software engineering. I thrive at the intersection of
+            <strong>design and code</strong>, and I'm most energised when building things
+            people actually enjoy using.
+          </p>
+          <p>
+            My academic journey has given me a solid grounding in both frontend and backend
+            technologies. I care deeply about <strong>clean UI/UX</strong>, writing
+            maintainable code, and making the web a little more beautiful — one component
+            at a time.
+          </p>
+          <p>
+            Beyond the screen,I also maintain a personal blog where I explore storytelling and audience engagement through writing <strong>blogging</strong>.
+          </p>
 
           <div class="interest-wrap" aria-label="Areas of interest">
             <span class="interest">🌐 Web Dev</span>
@@ -233,7 +202,6 @@ Currently building projects to strengthen my skills in React, UI design, and rea
             <span class="interest">🔍 QA Testing</span>
             <span class="interest">📈 SEO</span>
             <span class="interest">✍️ Blogging</span>
-            <span class="interest">🌐 Networking</span>
           </div>
         </div>
 
@@ -337,7 +305,7 @@ Currently building projects to strengthen my skills in React, UI design, and rea
           <div class="skill-item">
             <div class="skill-meta">
               <span class="skill-name-text">REST API Basics</span>
-              <span class="skill-pct-text">55%</span>
+              <span class="skill-pct-text">40%</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill" data-w="55" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
@@ -401,6 +369,28 @@ Currently building projects to strengthen my skills in React, UI design, and rea
   <div class="section-line" aria-hidden="true"></div>
 
 
+  <!-- ═══ EDUCATION ═══ -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header sr">
+        <span class="label">Education</span>
+        <h2 class="heading">Where I'm <em>learning</em></h2>
+        <hr class="rule" />
+      </div>
+      <div class="edu-card glass sr">
+        <div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>
+          <p class="tl-year">In progress · 7th semester</p>
+          <h3 class="tl-heading">Bachelor of Computer Applications (BCA)</h3>
+          <p class="tl-text">Software engineering, databases and project management, alongside personal and group projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-line" aria-hidden="true"></div>
+
+
   <!-- ═══════════════════════════════════════════
        PROJECTS
   ═══════════════════════════════════════════ -->
@@ -412,7 +402,9 @@ Currently building projects to strengthen my skills in React, UI design, and rea
           <span class="label">Portfolio</span>
           <h2 class="heading">Featured <em>Projects</em></h2>
         </div>
-        <!-- <p class="subheading sr sr-right">A selection of work built with care and intentionality.</p> -->
+        <!-- <p class="subheading sr sr-right">
+          A selection of work built with care and intentionality.
+        </?p> -->
       </div>
 
       <div class="projects-grid">
@@ -432,12 +424,12 @@ Currently building projects to strengthen my skills in React, UI design, and rea
           <div class="p-body">
             <h3 class="p-title">Pharmacy Inventory System</h3>
             <p class="p-desc">
-              Full-stack web application for medicine stock management which tracks expiry dates,
+              Full-stack web application for medicine stock management — tracks expiry dates,
               purchase records, and generates supplier reports for a local pharmacy.
             </p>
             <div class="p-links">
-              <a href="#https://github.com/aiera123/Pharmacy-inventory-Management.git" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-              <a href="#https://aiera123.github.io/Pharmacy-inventory-Management/" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              <a href="https://github.com/aiera123/Pharmacy-inventory-Management" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> Github</a>
+              <a href="#" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
             </div>
           </div>
         </article>
@@ -448,24 +440,25 @@ Currently building projects to strengthen my skills in React, UI design, and rea
             <div class="p-thumb-bg" aria-hidden="true"></div>
             <i class="fa-solid fa-blog p-thumb-icon" aria-hidden="true"></i>
             <div class="p-tags" aria-label="Technologies used">
-              <span class="p-tag">HTML</span>
+              <!-- <span class="p-tag">HTML</span>
               <span class="p-tag">CSS</span>
-              <span class="p-tag">JS</span>
+              <span class="p-tag">JS</span> -->
             </div>
           </div>
           <div class="p-body">
-            <h3 class="p-title"> Blog Sites</h3>
+            <h3 class="p-title">Personal Blog</h3>
             <p class="p-desc">
-  A quiet space to express stories, emotions, and reflections on life and love, presented in a clean and minimal layout for a peaceful reading journey.
-</p>
+             A content-focused blog where I publish articles on life experiences and storytelling & Built with focus on readability, layout, and user engagement
+Demonstrates consistency, writing skills, and understanding of audience behavior.
+            </p>
             <div class="p-links">
-              <a href="#https://github.com/aiera123/Personal-Tech-Blog.git" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-              <a href="#https://www.theinfiniteinfo.com/profile/dashboard" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              <a href="https://github.com/aiera123/Blogsites" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+              <a href="https://www.theinfiniteinfo.com/profile/aieraunfolded" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
             </div>
           </div>
         </article>
 
-        <!-- Project 3: Todo-App -->
+        <!-- Project 3: Task Manager -->
         <article class="project-card glass p3 sr sr-d2">
           <div class="p-thumb">
             <div class="p-thumb-bg" aria-hidden="true"></div>
@@ -476,42 +469,40 @@ Currently building projects to strengthen my skills in React, UI design, and rea
             </div>
           </div>
           <div class="p-body">
-            <h3 class="p-title">Todo-App</h3>
+            <h3 class="p-title">Todo-List App</h3>
             <p class="p-desc">
-              <div class="p-body">
-  <h3 class="p-title">Todo App</h3>
-  <p class="p-desc">
-    A React-based productivity app for managing daily tasks, with features like adding, updating, and organizing todos, along with localStorage persistence.
-  </p>
-</div>
+              React productivity app with Kanban boards, drag-and-drop, priority labels,
+              and localStorage persistence — built as a React learning milestone.
             </p>
             <div class="p-links">
-              <a href="#https://github.com/aiera123/Todo-App.git" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-              <a href="#https://github.com/aiera123/Todo-App.git" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              <a href="#https://github.com/aiera123/Todo-App" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+              <a href="#" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
             </div>
           </div>
         </article>
-  <!-- Project 4: Weather-App -->
-         <article class="project-card glass p4 sr sr-d3">
+
+        <!-- Project 4: Student Result Portal -->
+        <!-- <article class="project-card glass p4 sr sr-d3">
           <div class="p-thumb">
             <div class="p-thumb-bg" aria-hidden="true"></div>
-            <i class="fa-solid fa-cloud-sun p-thumb-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-graduation-cap p-thumb-icon" aria-hidden="true"></i>
             <div class="p-tags" aria-label="Technologies used">
-              <span class="p-tag">JavaScript</span>
-              <span class="p-tag">API Integration</span>
+              <span class="p-tag">PHP</span>
+              <span class="p-tag">MySQL</span>
             </div>
           </div>
           <div class="p-body">
-            <h3 class="p-title">Weather App</h3>
+            <h3 class="p-title">Student Result Portal</h3>
             <p class="p-desc">
-              A responsive weather application that displays current conditions and forecasts for any location, with a clean and intuitive user interface.
+              Admin dashboard for institutes to publish and manage student results — with
+              grade auto-calculation, role-based access, and PDF report export.
             </p>
             <div class="p-links">
               <a href="#" class="p-link"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
               <a href="#" class="p-link"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
             </div>
           </div>
-        </article> 
+        </article> -->
 
       </div>
     </div>
@@ -524,92 +515,41 @@ Currently building projects to strengthen my skills in React, UI design, and rea
   <!-- ═══════════════════════════════════════════
        CAREER
   ═══════════════════════════════════════════ -->
-  <section id="career">
+  <section id="experience">
     <div class="container">
-
       <div class="section-header sr">
-        <span class="label">Roadmap</span>
-        <h2 class="heading">Career <em>Goals</em></h2>
+        <span class="label">Experience</span>
+        <h2 class="heading">Work &amp; <em>goals</em></h2>
         <hr class="rule" />
       </div>
-
       <div class="career-grid">
-
-        <!-- Left: goal card -->
         <div class="career-main glass sr sr-left">
           <span class="career-emoji" aria-hidden="true">🚀</span>
-          <h3 class="heading">
-            Aspiring<br />
-            <em>Software Engineer</em>
-          </h3>
-          <p class="subheading">
-            Actively seeking internships and junior roles in software development, QA,
-            or frontend design — ready to contribute from day one.
-          </p>
-          <a href="#contact" class="btn btn-primary" style="margin-top: 28px;">
-            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Reach Out
-          </a>
+          <h3 class="heading">Aspiring<br /><em>Software Engineer</em></h3>
+          <p class="subheading">Looking for junior roles in software development, QA, or frontend design, ready to contribute from day one.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top: 28px;"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Reach out</a>
           <div class="open-to-wrap" aria-label="Open to">
             <span class="open-tag"><i class="fa-solid fa-code" aria-hidden="true"></i> Web Development</span>
-            <span class="open-tag"><i class="fa-solid fa-bug"  aria-hidden="true"></i> QA Engineering</span>
+            <span class="open-tag"><i class="fa-solid fa-bug" aria-hidden="true"></i> QA Engineering</span>
             <span class="open-tag"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> UI/UX Design</span>
             <span class="open-tag"><i class="fa-solid fa-globe" aria-hidden="true"></i> Remote / Hybrid</span>
           </div>
         </div>
-
-        <!-- Right: timeline -->
-        <ol class="timeline sr sr-right" aria-label="Career timeline">
-
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div>
-            <div>
-              <p class="tl-year">Now · 2026</p>
-              <h4 class="tl-heading">BCA Final Year</h4>
-              <p class="tl-text">
-                Completing software engineering, databases, and project management while
-                actively building personal projects and deepening skills.
-              </p>
-            </div>
-          </li>
-
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
-            <div>
-              <p class="tl-year">Goal · Mid 2026</p>
-              <h4 class="tl-heading">Tech Internship</h4>
-              <p class="tl-text">
-                Targeting a 3–6 month internship in web development or QA — ideally at a
-                product company in Nepal or a remote-first team.
-              </p>
-            </div>
-          </li>
-
-          <!-- <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-rocket"></i></div>
-            <div>
-              <p class="tl-year">Goal · 2026</p>
-              <h4 class="tl-heading">Junior Software Engineer</h4>
-              <p class="tl-text">
-                Secure a full-time role contributing to real products, collaborating
-                cross-functionally, and growing into a senior engineer.
-              </p>
-            </div>
-          </li> -->
-
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
-            <div>
-              <p class="tl-year">Long-term</p>
-              <h4 class="tl-heading">Build Products That Matter</h4>
-              <p class="tl-text">
-                Evolve into a full-stack engineer or tech lead, eventually founding or
-                leading a product that serves my community.
-              </p>
-            </div>
-          </li>
-
+        <ol class="timeline sr sr-right" aria-label="Experience timeline">
+          <li class="tl-item"><div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div><div>
+            <p class="tl-year">3 months</p><h4 class="tl-heading">Frontend Intern · Rigo HR</h4>
+            <!-- ✏️ Edit this text with what you actually worked on -->
+            <p class="tl-text">Completed a 3-month frontend internship, building and refining user-facing web interfaces.</p></div></li>
+          <li class="tl-item"><div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-book-open"></i></div><div>
+            <p class="tl-year">Now</p><h4 class="tl-heading">BCA, 7th semester</h4>
+            <p class="tl-text">Building personal and group projects while deepening frontend and backend skills.</p></div></li>
+          <li class="tl-item"><div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-rocket"></i></div><div>
+            <p class="tl-year">Next</p><h4 class="tl-heading">Junior Software Engineer</h4>
+            <p class="tl-text">A full-time role on real products, collaborating across teams and growing quickly.</p></div></li>
+          <li class="tl-item"><div class="tl-dot" aria-hidden="true"><i class="fa-solid fa-star"></i></div><div>
+            <p class="tl-year">Long-term</p><h4 class="tl-heading">Build products that matter</h4>
+            <p class="tl-text">Grow into a full-stack engineer or tech lead, building for my community.</p></div></li>
         </ol>
-
       </div>
     </div>
   </section>
@@ -668,12 +608,11 @@ Currently building projects to strengthen my skills in React, UI design, and rea
             </a>
             <a href="https://www.linkedin.com/in/anuradha-dulal-2a2a2a28a/" class="s-btn" aria-label="LinkedIn">
               <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-              
-           <a href="https://www.facebook.com/rajani.dulal" class="s-btn" aria-label="Facebook">
-               <i class="fa-brands fa-facebook-f"></i>
-                </a>
-          
-            <a href="#https://www.instagram.com/_anuradhaa_1/" class="s-btn" aria-label="Instagram">
+            </a>
+            <a href="#" class="s-btn" aria-label="Twitter / X">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="s-btn" aria-label="Instagram">
               <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
           </div>
@@ -726,7 +665,7 @@ Currently building projects to strengthen my skills in React, UI design, and rea
       <p class="footer-logo">Anuradha <span>Dulal</span></p>
 
       <p class="footer-copy">
-        Crafted with ♥ by Anuradha Dulal · 2026 ·
+        Crafted with ♥ by Anuradha Dulal · 2025 ·
         <a href="mailto:anuradhadulal0@email.com">anuradhadulal0@email.com</a>
       </p>
 
@@ -742,6 +681,11 @@ Currently building projects to strengthen my skills in React, UI design, and rea
     </div>
   </footer>
 
+
+  <!-- Floating shortcut to the contact form -->
+  <a href="#contact" class="chat-bubble" aria-label="Say hi: go to contact form">
+    <span>AD</span><i class="badge" aria-hidden="true">1</i>
+  </a>
 
   <!-- Scripts loaded at end of body for best performance -->
   <script src="main.js"></script>

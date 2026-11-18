@@ -4,16 +4,15 @@
  * Modules (all self-contained, no external dependencies):
  *   1. Cursor       — custom dot + lagging ring cursor
  *   2. Navbar       — frosted-glass effect on scroll
- *   3. ThemeToggle  — light/dark mode with localStorage persistence
- *   4. MobileMenu   — hamburger / drawer open & close
- *   5. ScrollReveal — fade-in elements when they enter the viewport
- *   6. SkillBars    — animate progress bars on scroll
- *   7. HeroChips    — staggered entrance for the tech chips
- *   8. ContactForm  — basic validation + mock send with toast
+ *   3. MobileMenu   — hamburger / drawer open & close
+ *   + Theme toggle, typing effect, particles, scroll spy (further down)
+ *   4. ScrollReveal — fade-in elements when they enter the viewport
+ *   5. SkillBars    — animate progress bars on scroll
+ *   6. HeroChips    — staggered entrance for the tech chips
+ *   7. ContactForm  — basic validation + mock send with toast
  */
 
 'use strict';
-
 
 /* ── 1. Cursor ─────────────────────────────────────────────────
    Two elements:
@@ -67,11 +66,7 @@ function initCursor() {
 }
 
 
-/* ── 2. Navbar ─────────────────────────────────────────────────
-   Adds .stuck to #nav once the user scrolls past 50 px,
-   which triggers the frosted-glass background in CSS.
-   Uses {passive: true} for better scroll performance.
-   ──────────────────────────────────────────────────────────── */
+// ── 2. Navbar ─────────────────────────────
 function initNavbar() {
   const nav = document.getElementById('nav');
   if (!nav) return;
@@ -82,100 +77,7 @@ function initNavbar() {
 }
 
 
-/* ── 3. ThemeToggle ────────────────────────────────────────────
-   Strategy:
-   - Dark is the DEFAULT (no class on body, as defined in :root).
-   - Light mode is activated by adding class "light" to <body>.
-   - Choice is saved to localStorage under key "portfolio-theme".
-   - On load, we check:
-       1. localStorage value  (explicit user preference)
-       2. prefers-color-scheme  (system preference, first visit only)
-       3. Default to dark if neither is set.
-
-   The button icon communicates what clicking WILL DO:
-   - Shows 🌙 in dark mode  → "click to go light" (sun comes out)
-   - Shows ☀️ in light mode → "click to go dark"  (moon comes out)
-   ──────────────────────────────────────────────────────────── */
-function initThemeToggle() {
-  const btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-
-  const STORAGE_KEY = 'portfolio-theme';
-  const DARK_ICON   = '🌙';
-  const LIGHT_ICON  = '☀️';
-
-  /**
-   * Apply a theme.
-   * @param {'dark'|'light'} theme
-   * @param {boolean} [persist=true] — whether to save to localStorage
-   */
-  function applyTheme(theme, persist = true) {
-    if (theme === 'light') {
-      document.body.classList.add('light');
-      btn.textContent          = LIGHT_ICON;
-      btn.setAttribute('aria-label', 'Switch to dark mode');
-      btn.setAttribute('title',      'Switch to dark mode');
-    } else {
-      document.body.classList.remove('light');
-      btn.textContent          = DARK_ICON;
-      btn.setAttribute('aria-label', 'Switch to light mode');
-      btn.setAttribute('title',      'Switch to light mode');
-    }
-
-    if (persist) {
-      try {
-        localStorage.setItem(STORAGE_KEY, theme);
-      } catch (e) {
-        // localStorage may be blocked in some private-browsing environments;
-        // silently swallow the error so nothing else breaks.
-      }
-    }
-  }
-
-  /** Toggle between light and dark. */
-  function toggleTheme() {
-    const isLight = document.body.classList.contains('light');
-    applyTheme(isLight ? 'dark' : 'light');
-  }
-
-  // ── Determine the initial theme ──────────────────────────────
-  let savedTheme = null;
-
-  try {
-    savedTheme = localStorage.getItem(STORAGE_KEY);
-  } catch (e) {
-    // Ignore localStorage errors
-  }
-
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    // 1. Explicit user preference
-    applyTheme(savedTheme, false); // already saved, no need to re-save
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-    // 2. System prefers light, and user hasn't overridden yet
-    applyTheme('light', false);   // save lazily on first manual toggle
-  } else {
-    // 3. Default: dark (matches :root in CSS — no body class needed)
-    applyTheme('dark', false);
-  }
-
-  // Wire up the button
-  btn.addEventListener('click', toggleTheme);
-
-  // Optional: respond to live system-preference changes
-  // (only applies when the user hasn't explicitly chosen via the button)
-  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        applyTheme(e.matches ? 'light' : 'dark', false);
-      }
-    } catch (_) {
-      // localStorage blocked
-    }
-  });
-}
-
-
-/* ── 4. MobileMenu ─────────────────────────────────────────────
+/* ── 3. MobileMenu ─────────────────────────────────────────────
    Toggles .open on both the hamburger button and the full-screen
    drawer. Locks body scroll while the drawer is open.
    Closes when any drawer link is clicked.
@@ -187,14 +89,12 @@ function initMobileMenu() {
 
   function openMenu() {
     ham.classList.add('open');
-    ham.setAttribute('aria-expanded', 'true');
     drawer.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeMenu() {
     ham.classList.remove('open');
-    ham.setAttribute('aria-expanded', 'false');
     drawer.classList.remove('open');
     document.body.style.overflow = '';
   }
@@ -212,7 +112,7 @@ function initMobileMenu() {
 }
 
 
-/* ── 5. ScrollReveal ───────────────────────────────────────────
+/* ── 4. ScrollReveal ───────────────────────────────────────────
    Uses IntersectionObserver to add .up to elements with
    .sr / .sr-left / .sr-right once they enter the viewport.
 
@@ -235,7 +135,7 @@ function initScrollReveal() {
 }
 
 
-/* ── 6. SkillBars ──────────────────────────────────────────────
+/* ── 5. SkillBars ──────────────────────────────────────────────
    Each .bar-fill has a data-w attribute (e.g. data-w="85").
    The bar width stays at 0 until the element scrolls into view,
    then CSS transition animates it to the target percentage.
@@ -257,35 +157,7 @@ function initSkillBars() {
 }
 
 
-/* ── 7. HeroChips ──────────────────────────────────────────────
-   Gives each tech chip in the hero card a staggered slide-up
-   entrance. Delays increase by 80 ms per chip, starting at 600 ms.
-   ──────────────────────────────────────────────────────────── */
-function initHeroChips() {
-  const chips = document.querySelectorAll('.chip');
-  if (!chips.length) return;
-
-  const BASE_DELAY = 0.6;   // seconds
-  const STEP_DELAY = 0.08;  // seconds between chips
-
-  chips.forEach((chip, index) => {
-    const delay = BASE_DELAY + index * STEP_DELAY;
-
-    // Start hidden and offset downward
-    chip.style.opacity    = '0';
-    chip.style.transform  = 'translateY(12px)';
-    chip.style.transition = `opacity 0.5s ${delay}s ease, transform 0.5s ${delay}s ease`;
-
-    // Trigger on next paint so the initial state is applied first
-    requestAnimationFrame(() => {
-      chip.style.opacity   = '1';
-      chip.style.transform = 'translateY(0)';
-    });
-  });
-}
-
-
-/* ── 8. ContactForm ────────────────────────────────────────────
+/* ── 7. ContactForm ────────────────────────────────────────────
    Validates name, email, and message fields.
    Simulates an async send (1.4 s delay) then shows a toast.
    Resets the form after 4 s.
@@ -323,18 +195,18 @@ function initContactForm() {
     }
 
     // Show loading state
-    btn.disabled  = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+    btn.disabled   = true;
+    btn.innerHTML  = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
 
     // Simulate network delay — replace with real API call here
     setTimeout(() => {
-      btn.innerHTML       = '<i class="fa-solid fa-check"></i> Sent!';
-      toast.style.display = 'block';
+      btn.innerHTML        = '<i class="fa-solid fa-check"></i> Sent!';
+      toast.style.display  = 'block';
 
       // Reset after 4 s
       setTimeout(() => {
-        btn.disabled        = false;
-        btn.innerHTML       = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+        btn.disabled   = false;
+        btn.innerHTML  = '<i class="fa-solid fa-paper-plane"></i> Send Message';
         toast.style.display = 'none';
         resetFields();
       }, 4000);
@@ -344,19 +216,145 @@ function initContactForm() {
 }
 
 
-/* ── Bootstrap ─────────────────────────────────────────────────
-   Run all modules once the DOM is fully parsed.
-   NOTE: initThemeToggle() is first so the correct theme class is
-   applied to <body> before any other module or paint occurs,
-   preventing a flash of the wrong theme (FOUT).
-   ──────────────────────────────────────────────────────────── */
+/* ── Theme toggle ──────────────────────────────────────────────
+   Dark is the default (:root). Light = class "light" on <body>.
+   The choice is saved in localStorage so it survives a refresh. */
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const KEY = 'portfolio-theme';
+
+  function apply(theme, save) {
+    const light = theme === 'light';
+    document.body.classList.toggle('light', light);
+    btn.textContent = light ? '☀️' : '🌙';          // shows the current theme
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    btn.title = btn.getAttribute('aria-label');
+    if (save) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+    document.dispatchEvent(new Event('themechange')); // lets the particles recolour
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  apply(saved || (systemDark ? 'dark' : 'light'), false);
+
+  btn.addEventListener('click', () => {
+    const root = document.documentElement;
+    root.classList.add('theme-transition');           // smooth fade, removed below
+    apply(document.body.classList.contains('light') ? 'dark' : 'light', true);
+    setTimeout(() => root.classList.remove('theme-transition'), 500);
+  });
+}
+
+/* ── Typing effect ─────────────────────────────────────────────
+   Types a role, pauses, deletes it, then moves to the next one. */
+function initTyping() {
+  const el = document.getElementById('typed');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const roles = ['Web Development', 'UI/UX Design', 'QA Testing', 'SEO & Blogging'];
+  let role = 0, chars = 0, deleting = false;
+
+  function tick() {
+    const word = roles[role];
+    chars += deleting ? -1 : 1;
+    el.textContent = word.slice(0, chars);
+    let delay = deleting ? 45 : 90;
+    if (!deleting && chars === word.length) { deleting = true; delay = 1400; }
+    else if (deleting && chars === 0) { deleting = false; role = (role + 1) % roles.length; delay = 350; }
+    setTimeout(tick, delay);
+  }
+  el.textContent = '';
+  tick();
+}
+
+/* ── Particle network (hero background) ────────────────────────
+   Dots drift slowly; nearby dots are joined by faint lines.
+   Pauses when the hero is off-screen to save battery. */
+function initParticles() {
+  const canvas = document.getElementById('particles');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  const LINK = 130;                                   // max distance for a line
+  let dots = [], w = 0, h = 0, rgb = '232,144,122', running = false, frame;
+
+  const readColor = () => { rgb = getComputedStyle(document.body).getPropertyValue('--particle').trim() || rgb; };
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(70, Math.floor((w * h) / 16000));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35, r: 1.5 + Math.random() * 1.5
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > w) d.vx *= -1;
+      if (d.y < 0 || d.y > h) d.vy *= -1;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb},0.55)`; ctx.fill();
+    }
+    for (let i = 0; i < dots.length; i++) {
+      for (let k = i + 1; k < dots.length; k++) {
+        const dist = Math.hypot(dots[i].x - dots[k].x, dots[i].y - dots[k].y);
+        if (dist < LINK) {
+          ctx.strokeStyle = `rgba(${rgb},${0.25 * (1 - dist / LINK)})`;
+          ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[k].x, dots[k].y); ctx.stroke();
+        }
+      }
+    }
+    if (running) frame = requestAnimationFrame(draw);
+  }
+
+  new IntersectionObserver(([e]) => {
+    running = e.isIntersecting;
+    if (running) draw(); else cancelAnimationFrame(frame);
+  }).observe(canvas);
+
+  readColor(); resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('themechange', readColor);
+}
+
+/* ── Scroll spy: highlights the nav link of the section in view ─ */
+function initScrollSpy() {
+  const links = document.querySelectorAll('.nav-links a[data-spy]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('active', l.dataset.spy === e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => obs.observe(s));
+}
+
+/* ── Avatar fallback: if the photo is missing, the AD initials show ─ */
+function initAvatarFallback() {
+  const img = document.querySelector('.avatar-img');
+  if (!img) return;
+  const hide = () => { img.style.display = 'none'; };
+  img.addEventListener('error', hide);
+  if (img.complete && img.naturalWidth === 0) hide();
+}
+
+/* ── Bootstrap: run every module once the page is ready ───────── */
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();   // ← must be first to avoid theme flash
+  initThemeToggle();
   initCursor();
   initNavbar();
   initMobileMenu();
   initScrollReveal();
   initSkillBars();
-  initHeroChips();
   initContactForm();
+  initTyping();
+  initParticles();
+  initScrollSpy();
+  initAvatarFallback();
 });
