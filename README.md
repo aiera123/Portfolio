@@ -45,10 +45,9 @@ I am currently seeking:
 portfolio/
 │
 ├── index.html
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
+├── style-v2.css
+├── main.js
+└── images/
 ```
 
 ---
@@ -57,7 +56,7 @@ portfolio/
 
 * 💻 Fully responsive design (Mobile, Tablet, Desktop)
 * 🎨 Modern UI with glassmorphism & smooth animations
-* ⚡ Interactive elements (custom cursor, hover effects)
+* ⚡ Native cursor and interactive hover effects
 * 📊 Animated skill progress bars
 * 📬 Contact form UI
 * 🌙 Clean and aesthetic dark theme
