@@ -2,71 +2,18 @@
  * main.js — Anuradha Dulal Portfolio
  *
  * Modules (all self-contained, no external dependencies):
- *   1. Cursor       — custom dot + lagging ring cursor
- *   2. Navbar       — frosted-glass effect on scroll
- *   3. MobileMenu   — hamburger / drawer open & close
+ *   1. Navbar       — frosted-glass effect on scroll
+ *   2. MobileMenu   — hamburger / drawer open & close
  *   + Theme toggle, typing effect, particles, scroll spy (further down)
- *   4. ScrollReveal — fade-in elements when they enter the viewport
- *   5. SkillBars    — animate progress bars on scroll
- *   6. HeroChips    — staggered entrance for the tech chips
- *   7. ContactForm  — basic validation + mock send with toast
+ *   3. ScrollReveal — fade-in elements when they enter the viewport
+ *   4. SkillBars    — animate progress bars on scroll
+ *   5. HeroChips    — staggered entrance for the tech chips
+ *   6. ContactForm  — basic validation + mock send with toast
  */
 
 'use strict';
 
-/* ── 1. Cursor ─────────────────────────────────────────────────
-   Two elements:
-   • #cursor-dot  — snaps to mouse position instantly
-   • #cursor-ring — lerp-follows the dot for a lag effect
-
-   The ring grows when hovering interactive elements via
-   the .cursor-grow class on <body>.
-   ──────────────────────────────────────────────────────────── */
-function initCursor() {
-  const dot  = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-
-  // Skip on touch / very small screens (CSS also hides the elements)
-  if (!dot || !ring || window.matchMedia('(max-width: 420px)').matches) return;
-
-  let mouseX = 0, mouseY = 0;   // current mouse position
-  let ringX  = 0, ringY  = 0;   // ring's smoothed position
-
-  // Track mouse — move the dot immediately
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = mouseX + 'px';
-    dot.style.top  = mouseY + 'px';
-  });
-
-  // Lerp helper — smooth interpolation between two values
-  function lerp(from, to, factor) {
-    return from + (to - from) * factor;
-  }
-
-  // rAF loop — ring chases the dot at 12% per frame
-  function animateRing() {
-    ringX = lerp(ringX, mouseX, 0.12);
-    ringY = lerp(ringY, mouseY, 0.12);
-    ring.style.left = ringX + 'px';
-    ring.style.top  = ringY + 'px';
-    requestAnimationFrame(animateRing);
-  }
-
-  animateRing();
-
-  // Grow the ring when hovering cards / buttons / links
-  const hoverTargets = document.querySelectorAll('a, button, .project-card, .skill-card');
-
-  hoverTargets.forEach((el) => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-grow'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-grow'));
-  });
-}
-
-
-// ── 2. Navbar ─────────────────────────────
+// ── 1. Navbar ─────────────────────────────
 function initNavbar() {
   const nav = document.getElementById('nav');
   if (!nav) return;
@@ -77,7 +24,7 @@ function initNavbar() {
 }
 
 
-/* ── 3. MobileMenu ─────────────────────────────────────────────
+/* ── 2. MobileMenu ─────────────────────────────────────────────
    Toggles .open on both the hamburger button and the full-screen
    drawer. Locks body scroll while the drawer is open.
    Closes when any drawer link is clicked.
@@ -112,7 +59,7 @@ function initMobileMenu() {
 }
 
 
-/* ── 4. ScrollReveal ───────────────────────────────────────────
+/* ── 3. ScrollReveal ───────────────────────────────────────────
    Uses IntersectionObserver to add .up to elements with
    .sr / .sr-left / .sr-right once they enter the viewport.
 
@@ -135,7 +82,7 @@ function initScrollReveal() {
 }
 
 
-/* ── 5. SkillBars ──────────────────────────────────────────────
+/* ── 4. SkillBars ──────────────────────────────────────────────
    Each .bar-fill has a data-w attribute (e.g. data-w="85").
    The bar width stays at 0 until the element scrolls into view,
    then CSS transition animates it to the target percentage.
@@ -157,7 +104,7 @@ function initSkillBars() {
 }
 
 
-/* ── 7. ContactForm ────────────────────────────────────────────
+/* ── 6. ContactForm ────────────────────────────────────────────
    Validates name, email, and message fields.
    Simulates an async send (1.4 s delay) then shows a toast.
    Resets the form after 4 s.
@@ -347,7 +294,6 @@ function initAvatarFallback() {
 /* ── Bootstrap: run every module once the page is ready ───────── */
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
-  initCursor();
   initNavbar();
   initMobileMenu();
   initScrollReveal();
